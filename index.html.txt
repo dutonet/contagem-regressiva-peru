@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Contagem Regressiva</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #4e73df, #1cc88a);
+      color: white;
+      text-align: center;
+      padding-top: 100px;
+    }
+
+    h1 {
+      font-size: 40px;
+    }
+
+    #countdown {
+      font-size: 50px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Faltam:</h1>
+  <div id="countdown"></div>
+
+  <script>
+    // Data alvo (ano, mês-1, dia, hora, minuto, segundo)
+    const dataAlvo = new Date("2026-09-05T00:00:00").getTime();
+
+    const intervalo = setInterval(function() {
+
+      const agora = new Date().getTime();
+      const diferenca = dataAlvo - agora;
+
+      const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diferenca % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutos = Math.floor((diferenca % (1000 * 60 * 60)) / (1000 * 60));
+      const segundos = Math.floor((diferenca % (1000 * 60)) / 1000);
+
+      document.getElementById("countdown").innerHTML =
+        dias + "d " + horas + "h " + minutos + "m " + segundos + "s ";
+
+      if (diferenca < 0) {
+        clearInterval(intervalo);
+        document.getElementById("countdown").innerHTML = "Tempo encerrado!";
+      }
+
+    }, 1000);
+  </script>
+
+</body>
+</html>
